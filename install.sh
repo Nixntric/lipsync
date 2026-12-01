@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LipSync installer: Python venv + app-menu launcher. Safe to re-run.
+# Caerulea installer: Python venv + app-menu launcher. Safe to re-run.
 set -euo pipefail
 APP="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 cd "$APP"
@@ -32,6 +32,6 @@ echo "OK."
 bold "App launcher"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 mkdir -p "$DEST"
-sed "s|@APP@|$APP|g" packaging/lipsync.desktop.in > "$DEST/lipsync.desktop"
+sed "s|@APP@|$APP|g" packaging/caerulea.desktop.in > "$DEST/caerulea.desktop"
 update-desktop-database "$DEST" >/dev/null 2>&1 || true
-echo "Added LipSync to your app menu (or run ./run.sh)."
+echo "Added Caerulea to your app menu (or run ./run.sh)."

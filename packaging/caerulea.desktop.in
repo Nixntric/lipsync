@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=LipSync
+Name=Caerulea
 Comment=Live microphone lip sync for an avatar
 Exec=@APP@/run.sh
 Icon=face-smile
 Terminal=false
 Categories=AudioVideo;Graphics;
-StartupWMClass=LipSync
+StartupWMClass=Caerulea

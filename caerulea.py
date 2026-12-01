@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LipSync — live microphone → mouth image, for animating an avatar.
+"""Caerulea — live microphone → mouth image, for animating an avatar.
 
 Audio is read from the mic (PipeWire), each ~16 ms frame is analysed:
   * loudness          → silent (rest) / just stopped talking (MBP)
@@ -26,12 +26,17 @@ from scipy.linalg import solve_toeplitz
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_MOUTHS = os.path.join(APP_DIR, "mouths")
 CONFIG_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"),
-                          "lipsync")
+                          "caerulea")
 CONFIG_PATH = os.path.join(CONFIG_DIR, "settings.json")
 _OLD_CONFIG = os.path.join(APP_DIR, "settings.json")  # pre-1.0 location, migrated on start
 
 
+_OLD_CONFIG_DIR = os.path.join(os.path.dirname(CONFIG_DIR), "lipsync")  # before the rename
+
+
 def _migrate_config():
+    if os.path.isdir(_OLD_CONFIG_DIR) and not os.path.exists(CONFIG_DIR):
+        os.replace(_OLD_CONFIG_DIR, CONFIG_DIR)
     if os.path.exists(_OLD_CONFIG) and not os.path.exists(CONFIG_PATH):
         os.makedirs(CONFIG_DIR, exist_ok=True)
         os.replace(_OLD_CONFIG, CONFIG_PATH)
@@ -247,7 +252,7 @@ class Preview(tk.Toplevel):
     def __init__(self, app):
         super().__init__(app.root)
         self.app = app
-        self.title("LipSync — Preview")
+        self.title("Caerulea — Preview")
         f = float(self.tk.call("tk", "scaling")) / 1.333
         self.geometry(f"{int(520 * f)}x{int(420 * f)}")
         self.canvas = tk.Canvas(self, highlightthickness=0)
@@ -299,7 +304,7 @@ class Preview(tk.Toplevel):
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("LipSync")
+        root.title("Caerulea")
         make_default_mouths()
         self.an = Analyzer()
         self.mic = None
@@ -570,7 +575,7 @@ class App:
 
 if __name__ == "__main__":
     _migrate_config()
-    root = tk.Tk()
+    root = tk.Tk(className="Caerulea")
     try:
         ttk.Style().theme_use("clam")
     except tk.TclError:

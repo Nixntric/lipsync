@@ -1,17 +1,17 @@
-# LipSync
+# Caerulea
 
 Live, microphone-driven lip sync for a 2D avatar on Linux. Talk into your mic
-and LipSync shows the matching mouth image in a preview window that you can
+and Caerulea shows the matching mouth image in a preview window that you can
 capture in OBS (or anything else) for streaming, calls or recording.
 
 No scripts, timelines or speech recognition: every 16 ms frame of audio is
 analysed directly, so the mouth keeps up with you in real time.
 
-![LipSync main window](docs/main-window.png)
+![Caerulea main window](docs/main-window.png)
 
 ## Mouth shapes
 
-LipSync picks one of eight classic mouth shapes:
+Caerulea picks one of eight classic mouth shapes:
 
 | Shape | Sounds | How it's detected |
 |---|---|---|
@@ -34,14 +34,14 @@ instantly so the mouth closes the moment you stop.
 Linux with **PipeWire** (the default on current Ubuntu, Fedora and others) and Python 3.10+.
 
 ```bash
-git clone https://github.com/Nixntric/lipsync.git ~/Apps/lipsync
-cd ~/Apps/lipsync
+git clone https://github.com/Nixntric/caerulea.git ~/Apps/caerulea
+cd ~/Apps/caerulea
 ./install.sh
 ```
 
 The installer checks for `pw-record`, `wpctl` and Tk (offering to `apt install`
 them if missing), creates a Python venv with NumPy, SciPy and Pillow, and adds
-**LipSync** to your app menu. You can also start it with `./run.sh`.
+**Caerulea** to your app menu. You can also start it with `./run.sh`.
 
 ## Usage
 
@@ -63,7 +63,7 @@ them if missing), creates a Python venv with NumPy, SciPy and Pillow, and adds
 but react a little later.
 
 Settings (images, calibration, mic, options) are saved to
-`~/.config/lipsync/settings.json` when you close the app.
+`~/.config/caerulea/settings.json` when you close the app.
 
 ## Uninstall
 
@@ -71,7 +71,7 @@ Settings (images, calibration, mic, options) are saved to
 ./uninstall.sh   # removes the app-menu entry
 ```
 
-Then delete this folder and `~/.config/lipsync` if you want them gone.
+Then delete this folder and `~/.config/caerulea` if you want them gone.
 
 ## Licence
 
